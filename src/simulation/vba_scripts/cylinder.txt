@@ -1,0 +1,322 @@
+With Units 
+     .SetUnit "Length", "mm"
+     .SetUnit "Temperature", "degC"
+     .SetUnit "Voltage", "V"
+     .SetUnit "Current", "A"
+     .SetUnit "Resistance", "Ohm"
+     .SetUnit "Conductance", "S"
+     .SetUnit "Capacitance", "pF"
+     .SetUnit "Inductance", "nH"
+     .SetUnit "Frequency", "MHz"
+     .SetUnit "Time", "ns"
+     .SetResultUnit "frequency", "frequency", "" 
+End With
+
+
+'Define brick
+With Brick
+    .Reset
+    .Name "brick1"
+    .Component "component1"
+    .Material "PEC"
+    .Xrange "R", "R+s"
+    .Yrange "0", "0"
+    .Zrange "-H/2", "H/2"
+    .Create
+End With
+
+'Pick face
+Pick.PickFaceFromId "component1:brick1", "3"
+
+'Set edge
+Pick.AddEdge "0.0", "0.0", "0.0", "0.0", "0.0", "1.0"
+
+'Define rotate
+With Rotate
+    .Reset
+    .Name "solid1"
+    .Component "component1"
+    .NumberOfPickedFaces "1"
+    .Material "PEC"
+    .Mode "Picks"
+    .Angle "dc*360/A"
+    .Height "0.0"
+    .RadiusRatio "1.0"
+    .NSteps "0"
+    .SplitClosedEdges "True"
+    .SegmentedProfile "False"
+    .DeleteBaseFaceSolid "False"
+    .ClearPickedFace "True"
+    .SimplifySolid "True"
+    .UseAdvancedSegmentedRotation "True"
+    .CutEndOff "False"
+    .Create
+End With
+
+'Define brick for solid2
+With Brick
+    .Reset
+    .Name "solid2"
+    .Component "component1"
+    .Material "PEC"
+    .Xrange "R", "R+s"
+    .Yrange "0", "0"
+    .Zrange "-(H/2+L)", "-H/2"
+    .Create
+End With
+
+'Pick face for solid2
+Pick.PickFaceFromId "component1:solid2", "3"
+
+'Set edge for rotation
+Pick.AddEdge "0.0", "0.0", "0.0", "0.0", "0.0", "1.0"
+
+'Define rotate for solid3
+With Rotate
+    .Reset
+    .Name "solid3"
+    .Component "component1"
+    .NumberOfPickedFaces "1"
+    .Material "PEC"
+    .Mode "Picks"
+    .Angle "360/A-2"
+    .Height "0.0"
+    .RadiusRatio "1.0"
+    .NSteps "0"
+    .SplitClosedEdges "True"
+    .SegmentedProfile "False"
+    .DeleteBaseFaceSolid "False"
+    .ClearPickedFace "True"
+    .SimplifySolid "True"
+    .UseAdvancedSegmentedRotation "True"
+    .CutEndOff "False"
+    .Create
+End With
+
+'Transform: rotate solid3
+With Transform
+    .Reset
+    .Name "component1:solid3"
+    .Origin "Free"
+    .Center "0", "0", "0"
+    .Angle "0", "0", "-(360/A-2)/2+dc*360/A/2"
+    .MultipleObjects "False"
+    .GroupObjects "False"
+    .Repetitions "1"
+    .MultipleSelection "False"
+    .Transform "Shape", "Rotate"
+End With
+
+'Transform: mirror solid3
+With Transform
+    .Reset
+    .Name "component1:solid3"
+    .Origin "Free"
+    .Center "0", "0", "0"
+    .PlaneNormal "0", "0", "1"
+    .MultipleObjects "True"
+    .GroupObjects "True"
+    .Repetitions "1"
+    .MultipleSelection "False"
+    .Destination ""
+    .Material ""
+    .Transform "Shape", "Mirror"
+End With
+
+'Boolean add shapes
+Solid.Add "component1:solid3", "component1:solid2"
+Solid.Add "component1:solid3", "component1:solid1"
+Solid.Add "component1:solid3", "component1:brick1"
+
+
+With Transform 
+     .Reset 
+     .Name "component1" 
+     .Origin "Free" 
+     .Center "0", "0", "0" 
+     .Angle "0", "0", "360/A" 
+     .MultipleObjects "True" 
+     .GroupObjects "True" 
+     .Repetitions "1" 
+     .MultipleSelection "False" 
+     .Destination "" 
+     .Material "" 
+     .AutoDestination "True" 
+     .Transform "Shape", "Rotate" 
+End With
+
+Pick.PickCenterpointFromId "component1:solid3", "52"
+Pick.PickCenterpointFromId "component1:solid3", "22"
+
+With LumpedElement
+     .Reset 
+     .SetName "element1" 
+     .Folder "Folder1" 
+     .SetType "RLCSerial"
+     .SetR "0"
+     .SetL "0"
+     .SetC "C"
+     .SetGs "0"
+     .SetI0 "1e-14"
+     .SetT "300"
+     .SetMonitor "True"
+     .SetRadius "0.0"
+     .CircuitFileName ""
+     .CircuitId "1"
+     .UseCopyOnly "True"
+     .UseRelativePath "False"
+     .SetP1 "True", "159.8016176583", "102.78785443228", "434.5" 
+     .SetP2 "True", "156.1170264437", "108.30223487711", "434.5" 
+     .SetInvert "False" 
+     .Wire "" 
+     .Position "end1" 
+     .Create
+End With
+
+With Transform 
+     .Reset 
+     .Name "Folder1" 
+     .Origin "Free" 
+     .Center "0", "0", "0" 
+     .PlaneNormal "0", "0", "1" 
+     .MultipleObjects "True" 
+     .GroupObjects "False" 
+     .Repetitions "1" 
+     .MultipleSelection "False" 
+     .Transform "LumpedElement", "Mirror" 
+End With
+
+With Transform 
+     .Reset 
+     .Name "lumpeditem$Folder1:element1" 
+     .AddName "lumpeditem$Folder1:element1_1" 
+     .AddName "solid$component1:solid3" 
+     .Origin "Free" 
+     .Center "0", "0", "0" 
+     .Angle "0", "0", "360/A" 
+     .MultipleObjects "True" 
+     .GroupObjects "False" 
+     .Repetitions "A-1" 
+     .MultipleSelection "False" 
+     .Transform "Mixed", "Rotate" 
+End With
+
+
+
+
+
+With PlaneWave
+    .Reset
+    .Normal 0, 0, 1
+    .EVector 1, 0, 0
+    .Polarization "Circular"
+    .ReferenceFrequency 63.8
+    .PhaseDifference -90.0
+    .CircularDirection "Left"
+    .AxialRatio 0.0
+    .SetUserDecouplingPlane False
+    .Store
+End With
+
+With PlaneWave
+    .Reset
+    .Normal 0, 0, 1
+    .EVector 1, 0, 0
+    .Polarization "Circular"
+    .ReferenceFrequency 63.8
+    .PhaseDifference -90.0
+    .CircularDirection "Left"
+    .AxialRatio 0.0
+    .SetUserDecouplingPlane False
+    .Store
+End With
+
+With Probe
+    .Reset
+    .ID 0
+    .AutoLabel 1
+    .Field "Efield"
+    .Orientation "All"
+    .Xpos 0.0
+    .Ypos 0.0
+    .Zpos 0.0
+    .Create
+End With
+
+With Probe
+    .Reset
+    .ID 1
+    .AutoLabel 1
+    .Field "Efield"
+    .Orientation "All"
+    .Xpos 0.0
+    .Ypos "R1"
+    .Zpos 0.0
+    .Create
+End With
+
+With Probe
+    .Reset
+    .ID 2
+    .AutoLabel 1
+    .Field "Hfield"
+    .Orientation "All"
+    .Xpos 0.0
+    .Ypos 0.0
+    .Zpos 0.0
+    .Create
+End With
+
+With Probe
+    .Reset
+    .ID 3
+    .AutoLabel 1
+    .Field "Hfield"
+    .Orientation "All"
+    .Xpos 0.0
+    .Ypos "R1"
+    .Zpos 0.0
+    .Create
+End With
+
+
+
+Solver.FrequencyRange "20", "200"
+
+With Background
+    .Reset
+    .Type "normal"
+    .XminSpace "bg"
+    .XmaxSpace "bg"
+    .YminSpace "bg"
+    .YmaxSpace "bg"
+    .ZminSpace "bg"
+    .ZmaxSpace "bg"
+    .ApplyInAllDirections True
+End With
+
+With Boundary
+    .Xmin "open"
+    .Xmax "open"
+    .Ymin "open"
+    .Ymax "open"
+    .Zmin "open"
+    .Zmax "open"
+    .Xsymmetry "none"
+    .Ysymmetry "none"
+    .Zsymmetry "none"
+    .ApplyInAllDirections True
+End With
+
+Plot.DrawBox "True"
+ChangeSolverType "HF Frequency Domain"
+
+With FDSolver
+     .Reset 
+     .SetMethod "Tetrahedral", "General purpose" 
+     .OrderTet "Second" 
+     .OrderSrf "First" 
+     .Stimulation "Zmax", "All" 
+     .ResetExcitationList 
+End With
+

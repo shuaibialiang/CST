@@ -1,0 +1,29 @@
+Sub Main
+SelectTreeItem ("2D/3D Results\E-Field\e-field (f={{freq}}) [pw]")
+
+With ASCIIExport
+    .Reset
+    .FileName ("{{EXPORT_PATH}}/f={{freq}}_2de.txt")
+    .Mode ("FixedWidth")
+    .StepX {{STEP_X}}
+    .StepY {{STEP_Y}}
+    .StepZ {{STEP_Z}}
+    .UseSubvolume True
+    .SetSubvolume ({{X_MIN}},{{X_MAX}},{{Y_MIN}},{{Y_MAX}},{{Z_MIN}},{{Z_MAX}})
+    .Execute
+End With
+
+SelectTreeItem ("2D/3D Results\H-Field\h-field (f={{freq}}) [pw]")
+
+With ASCIIExport
+    .Reset
+    .FileName ("{{EXPORT_PATH}}/f={{freq}}_2dh.txt")
+    .Mode ("FixedWidth")
+    .StepX {{STEP_X}}
+    .StepY {{STEP_Y}}
+    .StepZ {{STEP_Z}}
+    .UseSubvolume True
+    .SetSubvolume ({{X_MIN}},{{X_MAX}},{{Y_MIN}},{{Y_MAX}},{{Z_MIN}},{{Z_MAX}})
+    .Execute
+End With
+End Sub

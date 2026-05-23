@@ -1,0 +1,19 @@
+    With Monitor 
+        .Reset 
+        .Name "e-field (f={{freq}})"
+        .Dimension "Volume" 
+        .Domain "Frequency" 
+        .FieldType "Efield" 
+        .MonitorValue "{{freq}}"
+        .Create 
+    End With
+
+    With Monitor 
+        .Reset 
+        .Name "h-field (f={{freq}})"
+        .Dimension "Volume"
+        .Domain "Frequency"
+        .FieldType "Hfield"
+        .MonitorValue "{{freq}}"
+        .Create
+    End With

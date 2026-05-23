@@ -1,0 +1,17 @@
+Sub Main
+SelectTreeItem ("1D Results\Probes\H-Field\H-Field (0 0 0)(Abs) [pw]")
+
+With ASCIIExport
+    .Reset
+    .FileName ("{{EXPORT_PATH}}/1dh.txt")
+    .Execute
+End With
+
+SelectTreeItem ("1D Results\Probes\E-Field\E-Field (0 0 0)(Abs) [pw]")
+
+With ASCIIExport
+    .Reset
+    .FileName ("{{EXPORT_PATH}}/1de.txt")
+    .Execute
+End With
+End Sub

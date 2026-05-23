@@ -1,0 +1,1883 @@
+CST History Data Exchange Format V2
+
+{
+    "history": [
+        {
+            "caption": "use template: Bio-Medical Device - MRI_21.cfg",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "'set the units",
+                "With Units",
+                "    .SetUnit \"Length\", \"mm\"",
+                "    .SetUnit \"Frequency\", \"MHz\"",
+                "    .SetUnit \"Voltage\", \"V\"",
+                "    .SetUnit \"Resistance\", \"Ohm\"",
+                "    .SetUnit \"Inductance\", \"nH\"",
+                "    .SetUnit \"Temperature\",  \"degC\"",
+                "    .SetUnit \"Time\", \"ns\"",
+                "    .SetUnit \"Current\", \"A\"",
+                "    .SetUnit \"Conductance\", \"S\"",
+                "    .SetUnit \"Capacitance\", \"pF\"",
+                "End With",
+                "",
+                "ThermalSolver.AmbientTemperature \"0\"",
+                "",
+                "'----------------------------------------------------------------------------",
+                "",
+                "Plot.DrawBox True",
+                "",
+                "With Background",
+                "     .Type \"Normal\"",
+                "     .Epsilon \"1.0\"",
+                "     .Mu \"1.0\"",
+                "     .XminSpace \"0.0\"",
+                "     .XmaxSpace \"0.0\"",
+                "     .YminSpace \"0.0\"",
+                "     .YmaxSpace \"0.0\"",
+                "     .ZminSpace \"0.0\"",
+                "     .ZmaxSpace \"0.0\"",
+                "End With",
+                "",
+                "With Boundary",
+                "     .Xmin \"expanded open\"",
+                "     .Xmax \"expanded open\"",
+                "     .Ymin \"expanded open\"",
+                "     .Ymax \"expanded open\"",
+                "     .Zmin \"expanded open\"",
+                "     .Zmax \"expanded open\"",
+                "     .Xsymmetry \"none\"",
+                "     .Ysymmetry \"none\"",
+                "     .Zsymmetry \"none\"",
+                "End With",
+                "",
+                "' optimize mesh settings for planar structures",
+                "",
+                "With Mesh",
+                "     .MergeThinPECLayerFixpoints \"True\"",
+                "     .RatioLimit \"20\"",
+                "     .FPBAAvoidNonRegUnite \"True\"",
+                "     .ConsiderSpaceForLowerMeshLimit \"False\"",
+                "     .MinimumStepNumber \"5\"",
+                "     .AutoMeshNumberOfShapeFaces \"300\"",
+                "End With",
+                "",
+                "With MeshSettings",
+                "     .SetMeshType \"Hex\"",
+                "     .Set \"RatioLimitGeometry\", \"20\"",
+                "End With",
+                "",
+                "With MeshSettings",
+                "     .SetMeshType \"HexTLM\"",
+                "     .Set \"RatioLimitGeometry\", \"20\"",
+                "End With",
+                "",
+                "' change mesh adaption scheme to energy",
+                "' \t\t(planar structures tend to store high energy",
+                "'     \t locally at edges rather than globally in volume)",
+                "",
+                "MeshAdaption3D.SetAdaptionStrategy \"Energy\"",
+                "",
+                "' switch on FD-TET setting for accurate farfields",
+                "",
+                "FDSolver.ExtrudeOpenBC \"True\"",
+                "",
+                "Solver.PrepareFarfields \"False\"",
+                "",
+                "PostProcess1D.ActivateOperation \"vswr\", \"true\"",
+                "PostProcess1D.ActivateOperation \"yz-matrices\", \"true\"",
+                "",
+                "Mesh.SetGenericUserFlag(\"AllowPowerLossPP\", True)",
+                "",
+                "'----------------------------------------------------------------------------",
+                "",
+                "With MeshSettings",
+                "     .SetMeshType \"Hex\"",
+                "     .Set \"Version\", 1%",
+                "End With",
+                "",
+                "With Mesh",
+                "     .MeshType \"PBA\"",
+                "End With",
+                "",
+                "'set the solver type",
+                "ChangeSolverType(\"HF Time Domain\")",
+                "",
+                "'----------------------------------------------------------------------------"
+            ]
+        },
+        {
+            "caption": "SOLIDWORKS Live-Link with 共形腕部_zyk_cst_1",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "LiveLink.Synchronize \"共形腕部_zyk_cst_1\"",
+                "",
+                "' Import the model file into cst.",
+                "With SOLIDWORKS",
+                "    .Reset",
+                "    .ScaleToUnit \"0\"",
+                "    .FileName \"C:\\Users\\Zzyukang\\Desktop\\腕关节\\共形腕部_zyk_cst.SLDPRT\"",
+                "    .Id \"1\"",
+                "    .ImportAttributes \"True\"",
+                "    .ImportHiddenEntities \"False\"",
+                "    .Read",
+                "End With"
+            ]
+        },
+        {
+            "caption": "define material: Copper (pure)",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "With Material",
+                "     .Reset",
+                "     .Name \"Copper (pure)\"",
+                "     .Folder \"\"",
+                "     .FrqType \"all\"",
+                "     .Type \"Lossy metal\"",
+                "     .MaterialUnit \"Frequency\", \"GHz\"",
+                "     .MaterialUnit \"Geometry\", \"mm\"",
+                "     .MaterialUnit \"Time\", \"s\"",
+                "     .MaterialUnit \"Temperature\", \"Kelvin\"",
+                "     .Mu \"1.0\"",
+                "     .Sigma \"5.96e+007\"",
+                "     .Rho \"8930.0\"",
+                "     .ThermalType \"Normal\"",
+                "     .ThermalConductivity \"401.0\"",
+                "     .SpecificHeat \"390\", \"J/K/kg\"",
+                "     .MetabolicRate \"0\"",
+                "     .BloodFlow \"0\"",
+                "     .VoxelConvection \"0\"",
+                "     .MechanicsType \"Isotropic\"",
+                "     .YoungsModulus \"120\"",
+                "     .PoissonsRatio \"0.33\"",
+                "     .ThermalExpansionRate \"17\"",
+                "     .ReferenceCoordSystem \"Global\"",
+                "     .CoordSystemType \"Cartesian\"",
+                "     .NLAnisotropy \"False\"",
+                "     .NLAStackingFactor \"1\"",
+                "     .NLADirectionX \"1\"",
+                "     .NLADirectionY \"0\"",
+                "     .NLADirectionZ \"0\"",
+                "     .FrqType \"static\"",
+                "     .Type \"Normal\"",
+                "     .SetMaterialUnit \"Hz\", \"mm\"",
+                "     .Epsilon \"1\"",
+                "     .Mu \"1.0\"",
+                "     .Kappa \"5.96e+007\"",
+                "     .TanD \"0.0\"",
+                "     .TanDFreq \"0.0\"",
+                "     .TanDGiven \"False\"",
+                "     .TanDModel \"ConstTanD\"",
+                "     .KappaM \"0\"",
+                "     .TanDM \"0.0\"",
+                "     .TanDMFreq \"0.0\"",
+                "     .TanDMGiven \"False\"",
+                "     .TanDMModel \"ConstTanD\"",
+                "     .DispModelEps \"None\"",
+                "     .DispModelMu \"None\"",
+                "     .DispersiveFittingSchemeEps \"Nth Order\"",
+                "     .DispersiveFittingSchemeMu \"Nth Order\"",
+                "     .UseGeneralDispersionEps \"False\"",
+                "     .UseGeneralDispersionMu \"False\"",
+                "     .Colour \"1\", \"1\", \"0\"",
+                "     .Wireframe \"False\"",
+                "     .Reflection \"False\"",
+                "     .Allowoutline \"True\"",
+                "     .Transparentoutline \"False\"",
+                "     .Transparency \"0\"",
+                "     .Create",
+                "End With"
+            ]
+        },
+        {
+            "caption": "change material and color: default:切除-拉伸8_10_ to: Copper (pure)",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "Solid.ChangeMaterial \"default:切除-拉伸8_10_\", \"Copper (pure)\" ",
+                "Solid.SetUseIndividualColor \"default:切除-拉伸8_10_\", 1",
+                "Solid.ChangeIndividualColor \"default:切除-拉伸8_10_\", \"255\", \"255\", \"0\""
+            ]
+        },
+        {
+            "caption": "change material and color: default:切除-拉伸8_11_ to: Copper (pure)",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "Solid.ChangeMaterial \"default:切除-拉伸8_11_\", \"Copper (pure)\" ",
+                "Solid.SetUseIndividualColor \"default:切除-拉伸8_11_\", 1",
+                "Solid.ChangeIndividualColor \"default:切除-拉伸8_11_\", \"255\", \"255\", \"0\""
+            ]
+        },
+        {
+            "caption": "change material and color: default:切除-拉伸8_12_ to: Copper (pure)",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "Solid.ChangeMaterial \"default:切除-拉伸8_12_\", \"Copper (pure)\" ",
+                "Solid.SetUseIndividualColor \"default:切除-拉伸8_12_\", 1",
+                "Solid.ChangeIndividualColor \"default:切除-拉伸8_12_\", \"255\", \"255\", \"0\""
+            ]
+        },
+        {
+            "caption": "change material and color: default:切除-拉伸8_13_ to: Copper (pure)",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "Solid.ChangeMaterial \"default:切除-拉伸8_13_\", \"Copper (pure)\" ",
+                "Solid.SetUseIndividualColor \"default:切除-拉伸8_13_\", 1",
+                "Solid.ChangeIndividualColor \"default:切除-拉伸8_13_\", \"255\", \"255\", \"0\""
+            ]
+        },
+        {
+            "caption": "change material and color: default:切除-拉伸8_14_ to: Copper (pure)",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "Solid.ChangeMaterial \"default:切除-拉伸8_14_\", \"Copper (pure)\" ",
+                "Solid.SetUseIndividualColor \"default:切除-拉伸8_14_\", 1",
+                "Solid.ChangeIndividualColor \"default:切除-拉伸8_14_\", \"255\", \"255\", \"0\""
+            ]
+        },
+        {
+            "caption": "change material and color: default:切除-拉伸8_1_ to: Copper (pure)",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "Solid.ChangeMaterial \"default:切除-拉伸8_1_\", \"Copper (pure)\" ",
+                "Solid.SetUseIndividualColor \"default:切除-拉伸8_1_\", 1",
+                "Solid.ChangeIndividualColor \"default:切除-拉伸8_1_\", \"255\", \"255\", \"0\""
+            ]
+        },
+        {
+            "caption": "change material and color: default:切除-拉伸8_2_ to: Copper (pure)",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "Solid.ChangeMaterial \"default:切除-拉伸8_2_\", \"Copper (pure)\" ",
+                "Solid.SetUseIndividualColor \"default:切除-拉伸8_2_\", 1",
+                "Solid.ChangeIndividualColor \"default:切除-拉伸8_2_\", \"255\", \"255\", \"0\""
+            ]
+        },
+        {
+            "caption": "change material and color: default:切除-拉伸8_3_ to: Copper (pure)",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "Solid.ChangeMaterial \"default:切除-拉伸8_3_\", \"Copper (pure)\" ",
+                "Solid.SetUseIndividualColor \"default:切除-拉伸8_3_\", 1",
+                "Solid.ChangeIndividualColor \"default:切除-拉伸8_3_\", \"255\", \"255\", \"0\""
+            ]
+        },
+        {
+            "caption": "change material and color: default:切除-拉伸8_4_ to: Copper (pure)",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "Solid.ChangeMaterial \"default:切除-拉伸8_4_\", \"Copper (pure)\" ",
+                "Solid.SetUseIndividualColor \"default:切除-拉伸8_4_\", 1",
+                "Solid.ChangeIndividualColor \"default:切除-拉伸8_4_\", \"255\", \"255\", \"0\""
+            ]
+        },
+        {
+            "caption": "change material and color: default:切除-拉伸8_5_ to: Copper (pure)",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "Solid.ChangeMaterial \"default:切除-拉伸8_5_\", \"Copper (pure)\" ",
+                "Solid.SetUseIndividualColor \"default:切除-拉伸8_5_\", 1",
+                "Solid.ChangeIndividualColor \"default:切除-拉伸8_5_\", \"255\", \"255\", \"0\""
+            ]
+        },
+        {
+            "caption": "change material and color: default:切除-拉伸8_6_ to: Copper (pure)",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "Solid.ChangeMaterial \"default:切除-拉伸8_6_\", \"Copper (pure)\" ",
+                "Solid.SetUseIndividualColor \"default:切除-拉伸8_6_\", 1",
+                "Solid.ChangeIndividualColor \"default:切除-拉伸8_6_\", \"255\", \"255\", \"0\""
+            ]
+        },
+        {
+            "caption": "change material and color: default:切除-拉伸8_7_ to: Copper (pure)",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "Solid.ChangeMaterial \"default:切除-拉伸8_7_\", \"Copper (pure)\" ",
+                "Solid.SetUseIndividualColor \"default:切除-拉伸8_7_\", 1",
+                "Solid.ChangeIndividualColor \"default:切除-拉伸8_7_\", \"255\", \"255\", \"0\""
+            ]
+        },
+        {
+            "caption": "change material and color: default:切除-拉伸8_8_ to: Copper (pure)",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "Solid.ChangeMaterial \"default:切除-拉伸8_8_\", \"Copper (pure)\" ",
+                "Solid.SetUseIndividualColor \"default:切除-拉伸8_8_\", 1",
+                "Solid.ChangeIndividualColor \"default:切除-拉伸8_8_\", \"255\", \"255\", \"0\""
+            ]
+        },
+        {
+            "caption": "change material and color: default:切除-拉伸8_9_ to: Copper (pure)",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "Solid.ChangeMaterial \"default:切除-拉伸8_9_\", \"Copper (pure)\" ",
+                "Solid.SetUseIndividualColor \"default:切除-拉伸8_9_\", 1",
+                "Solid.ChangeIndividualColor \"default:切除-拉伸8_9_\", \"255\", \"255\", \"0\""
+            ]
+        },
+        {
+            "caption": "change material and color: default:切除-拉伸9 to: Copper (pure)",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "Solid.ChangeMaterial \"default:切除-拉伸9\", \"Copper (pure)\" ",
+                "Solid.SetUseIndividualColor \"default:切除-拉伸9\", 1",
+                "Solid.ChangeIndividualColor \"default:切除-拉伸9\", \"255\", \"255\", \"0\""
+            ]
+        },
+        {
+            "caption": "transform: translate default",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "With Transform ",
+                "     .Reset ",
+                "     .Name \"default\" ",
+                "     .Vector \"0\", \"60\", \"-200\" ",
+                "     .UsePickedPoints \"False\" ",
+                "     .InvertPickedPoints \"False\" ",
+                "     .MultipleObjects \"False\" ",
+                "     .GroupObjects \"False\" ",
+                "     .Repetitions \"1\" ",
+                "     .MultipleSelection \"False\" ",
+                "     .AutoDestination \"True\" ",
+                "     .Transform \"Shape\", \"Translate\" ",
+                "End With"
+            ]
+        },
+        {
+            "caption": "pick mid point",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "Pick.PickMidpointFromId \"default:切除-拉伸8_12_\", \"6\""
+            ]
+        },
+        {
+            "caption": "pick mid point",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "Pick.PickMidpointFromId \"default:切除-拉伸8_14_\", \"9\""
+            ]
+        },
+        {
+            "caption": "define lumped element: Folder1:element1",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "With LumpedElement",
+                "     .Reset ",
+                "     .SetName \"element1\" ",
+                "     .Folder \"Folder1\" ",
+                "     .SetType \"RLCSerial\"",
+                "     .SetR \"0\"",
+                "     .SetL \"0\"",
+                "     .SetC \"C1\"",
+                "     .SetGs \"0\"",
+                "     .SetI0 \"1e-14\"",
+                "     .SetT \"300\"",
+                "     .SetMonitor \"True\"",
+                "     .SetRadius \"0.0\"",
+                "     .CircuitFileName \"\"",
+                "     .CircuitId \"1\"",
+                "     .UseCopyOnly \"True\"",
+                "     .UseRelativePath \"False\"",
+                "     .SetP1 \"True\", \"-26.517628087697\", \"8.6738073285856\", \"57.013786352755\" ",
+                "     .SetP2 \"True\", \"-30.417806986202\", \"-3.8870547857364\", \"59.013786352755\" ",
+                "     .SetInvert \"False\" ",
+                "     .Wire \"\" ",
+                "     .Position \"end1\" ",
+                "     .Create",
+                "End With"
+            ]
+        },
+        {
+            "caption": "pick mid point",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "Pick.PickMidpointFromId \"default:切除-拉伸8_13_\", \"6\""
+            ]
+        },
+        {
+            "caption": "pick mid point",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "Pick.PickMidpointFromId \"default:切除-拉伸8_14_\", \"9\""
+            ]
+        },
+        {
+            "caption": "define lumped element: Folder1:element2",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "With LumpedElement",
+                "     .Reset ",
+                "     .SetName \"element2\" ",
+                "     .Folder \"Folder1\" ",
+                "     .SetType \"RLCSerial\"",
+                "     .SetR \"0\"",
+                "     .SetL \"0\"",
+                "     .SetC \"C2\"",
+                "     .SetGs \"0\"",
+                "     .SetI0 \"1e-14\"",
+                "     .SetT \"300\"",
+                "     .SetMonitor \"True\"",
+                "     .SetRadius \"0.0\"",
+                "     .CircuitFileName \"\"",
+                "     .CircuitId \"1\"",
+                "     .UseCopyOnly \"True\"",
+                "     .UseRelativePath \"False\"",
+                "     .SetP1 \"True\", \"-30.456138258248\", \"-7.9717138036407\", \"57.013786352755\" ",
+                "     .SetP2 \"True\", \"-30.417806986202\", \"-3.8870547857364\", \"59.013786352755\" ",
+                "     .SetInvert \"False\" ",
+                "     .Wire \"\" ",
+                "     .Position \"end1\" ",
+                "     .Create",
+                "End With"
+            ]
+        },
+        {
+            "caption": "pick mid point",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "Pick.PickMidpointFromId \"default:切除-拉伸8_14_\", \"9\""
+            ]
+        },
+        {
+            "caption": "pick mid point",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "Pick.PickMidpointFromId \"default:切除-拉伸8_11_\", \"6\""
+            ]
+        },
+        {
+            "caption": "define lumped element: Folder1:element3",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "With LumpedElement",
+                "     .Reset ",
+                "     .SetName \"element3\" ",
+                "     .Folder \"Folder1\" ",
+                "     .SetType \"RLCSerial\"",
+                "     .SetR \"0\"",
+                "     .SetL \"0\"",
+                "     .SetC \"C3\"",
+                "     .SetGs \"0\"",
+                "     .SetI0 \"1e-14\"",
+                "     .SetT \"300\"",
+                "     .SetMonitor \"True\"",
+                "     .SetRadius \"0.0\"",
+                "     .CircuitFileName \"\"",
+                "     .CircuitId \"1\"",
+                "     .UseCopyOnly \"True\"",
+                "     .UseRelativePath \"False\"",
+                "     .SetP1 \"True\", \"-30.417806986202\", \"-3.8870547857364\", \"59.013786352755\" ",
+                "     .SetP2 \"True\", \"-25.168996682933\", \"-28.648448642834\", \"57.013786352755\" ",
+                "     .SetInvert \"False\" ",
+                "     .Wire \"\" ",
+                "     .Position \"end1\" ",
+                "     .Create",
+                "End With"
+            ]
+        },
+        {
+            "caption": "pick end point",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "Pick.PickEndpointFromId \"default:切除-拉伸8_14_\", \"9\""
+            ]
+        },
+        {
+            "caption": "pick mid point",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "Pick.PickMidpointFromId \"default:切除-拉伸8_9_\", \"6\""
+            ]
+        },
+        {
+            "caption": "define lumped element: Folder1:element4",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "With LumpedElement",
+                "     .Reset ",
+                "     .SetName \"element4\" ",
+                "     .Folder \"Folder1\" ",
+                "     .SetType \"RLCSerial\"",
+                "     .SetR \"0\"",
+                "     .SetL \"0\"",
+                "     .SetC \"C4\"",
+                "     .SetGs \"0\"",
+                "     .SetI0 \"1e-14\"",
+                "     .SetT \"300\"",
+                "     .SetMonitor \"True\"",
+                "     .SetRadius \"0.0\"",
+                "     .CircuitFileName \"\"",
+                "     .CircuitId \"1\"",
+                "     .UseCopyOnly \"True\"",
+                "     .UseRelativePath \"False\"",
+                "     .SetP1 \"True\", \"-6.7165086335876\", \"-41.108653239163\", \"59.013786352756\" ",
+                "     .SetP2 \"True\", \"-5.8164183538995\", \"-40.8053587618\", \"57.013786352755\" ",
+                "     .SetInvert \"False\" ",
+                "     .Wire \"\" ",
+                "     .Position \"end1\" ",
+                "     .Create",
+                "End With"
+            ]
+        },
+        {
+            "caption": "pick mid point",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "Pick.PickMidpointFromId \"default:切除-拉伸8_7_\", \"6\""
+            ]
+        },
+        {
+            "caption": "pick mid point",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "Pick.PickMidpointFromId \"default:切除-拉伸8_14_\", \"8\""
+            ]
+        },
+        {
+            "caption": "define lumped element: Folder1:element5",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "With LumpedElement",
+                "     .Reset ",
+                "     .SetName \"element5\" ",
+                "     .Folder \"Folder1\" ",
+                "     .SetType \"RLCSerial\"",
+                "     .SetR \"0\"",
+                "     .SetL \"0\"",
+                "     .SetC \"C5\"",
+                "     .SetGs \"0\"",
+                "     .SetI0 \"1e-14\"",
+                "     .SetT \"300\"",
+                "     .SetMonitor \"True\"",
+                "     .SetRadius \"0.0\"",
+                "     .CircuitFileName \"\"",
+                "     .CircuitId \"1\"",
+                "     .UseCopyOnly \"True\"",
+                "     .UseRelativePath \"False\"",
+                "     .SetP1 \"True\", \"12.623498660344\", \"-34.354453484026\", \"57.013786352755\" ",
+                "     .SetP2 \"True\", \"24.588901961181\", \"-14.710869976351\", \"59.013786352755\" ",
+                "     .SetInvert \"False\" ",
+                "     .Wire \"\" ",
+                "     .Position \"end1\" ",
+                "     .Create",
+                "End With"
+            ]
+        },
+        {
+            "caption": "pick mid point",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "Pick.PickMidpointFromId \"default:切除-拉伸8_6_\", \"6\""
+            ]
+        },
+        {
+            "caption": "pick mid point",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "Pick.PickMidpointFromId \"default:切除-拉伸8_14_\", \"8\""
+            ]
+        },
+        {
+            "caption": "define lumped element: Folder1:element6",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "With LumpedElement",
+                "     .Reset ",
+                "     .SetName \"element6\" ",
+                "     .Folder \"Folder1\" ",
+                "     .SetType \"RLCSerial\"",
+                "     .SetR \"0\"",
+                "     .SetL \"0\"",
+                "     .SetC \"C6\"",
+                "     .SetGs \"0\"",
+                "     .SetI0 \"1e-14\"",
+                "     .SetT \"300\"",
+                "     .SetMonitor \"True\"",
+                "     .SetRadius \"0.0\"",
+                "     .CircuitFileName \"\"",
+                "     .CircuitId \"1\"",
+                "     .UseCopyOnly \"True\"",
+                "     .UseRelativePath \"False\"",
+                "     .SetP1 \"True\", \"21.74930557809\", \"-22.800381562702\", \"57.013786352755\" ",
+                "     .SetP2 \"True\", \"24.588901961181\", \"-14.710869976351\", \"59.013786352755\" ",
+                "     .SetInvert \"False\" ",
+                "     .Wire \"\" ",
+                "     .Position \"end1\" ",
+                "     .Create",
+                "End With"
+            ]
+        },
+        {
+            "caption": "pick mid point",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "Pick.PickMidpointFromId \"default:切除-拉伸8_14_\", \"8\""
+            ]
+        },
+        {
+            "caption": "pick mid point",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "Pick.PickMidpointFromId \"default:切除-拉伸8_5_\", \"6\""
+            ]
+        },
+        {
+            "caption": "define lumped element: Folder1:element7",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "With LumpedElement",
+                "     .Reset ",
+                "     .SetName \"element7\" ",
+                "     .Folder \"Folder1\" ",
+                "     .SetType \"RLCSerial\"",
+                "     .SetR \"0\"",
+                "     .SetL \"0\"",
+                "     .SetC \"C7\"",
+                "     .SetGs \"0\"",
+                "     .SetI0 \"1e-14\"",
+                "     .SetT \"300\"",
+                "     .SetMonitor \"True\"",
+                "     .SetRadius \"0.0\"",
+                "     .CircuitFileName \"\"",
+                "     .CircuitId \"1\"",
+                "     .UseCopyOnly \"True\"",
+                "     .UseRelativePath \"False\"",
+                "     .SetP1 \"True\", \"24.588901961181\", \"-14.710869976351\", \"59.013786352755\" ",
+                "     .SetP2 \"True\", \"25.563756848812\", \"-7.5414326175228\", \"57.013786352755\" ",
+                "     .SetInvert \"False\" ",
+                "     .Wire \"\" ",
+                "     .Position \"end1\" ",
+                "     .Create",
+                "End With"
+            ]
+        },
+        {
+            "caption": "pick mid point",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "Pick.PickMidpointFromId \"default:切除-拉伸8_14_\", \"8\""
+            ]
+        },
+        {
+            "caption": "pick mid point",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "Pick.PickMidpointFromId \"default:切除-拉伸8_4_\", \"1\""
+            ]
+        },
+        {
+            "caption": "define lumped element: Folder1:element8",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "With LumpedElement",
+                "     .Reset ",
+                "     .SetName \"element8\" ",
+                "     .Folder \"Folder1\" ",
+                "     .SetType \"RLCSerial\"",
+                "     .SetR \"0\"",
+                "     .SetL \"0\"",
+                "     .SetC \"C8\"",
+                "     .SetGs \"0\"",
+                "     .SetI0 \"1e-14\"",
+                "     .SetT \"300\"",
+                "     .SetMonitor \"True\"",
+                "     .SetRadius \"0.0\"",
+                "     .CircuitFileName \"\"",
+                "     .CircuitId \"1\"",
+                "     .UseCopyOnly \"True\"",
+                "     .UseRelativePath \"False\"",
+                "     .SetP1 \"True\", \"24.588901961181\", \"-14.710869976351\", \"59.013786352755\" ",
+                "     .SetP2 \"True\", \"24.906783329993\", \"4.3726071888996\", \"57.013786352755\" ",
+                "     .SetInvert \"False\" ",
+                "     .Wire \"\" ",
+                "     .Position \"end1\" ",
+                "     .Create",
+                "End With"
+            ]
+        },
+        {
+            "caption": "pick mid point",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "Pick.PickMidpointFromId \"default:切除-拉伸8_2_\", \"2\""
+            ]
+        },
+        {
+            "caption": "pick end point",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "Pick.PickEndpointFromId \"default:切除-拉伸8_14_\", \"8\""
+            ]
+        },
+        {
+            "caption": "define lumped element: Folder1:element9",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "With LumpedElement",
+                "     .Reset ",
+                "     .SetName \"element9\" ",
+                "     .Folder \"Folder1\" ",
+                "     .SetType \"RLCSerial\"",
+                "     .SetR \"0\"",
+                "     .SetL \"0\"",
+                "     .SetC \"C9\"",
+                "     .SetGs \"0\"",
+                "     .SetI0 \"1e-14\"",
+                "     .SetT \"300\"",
+                "     .SetMonitor \"True\"",
+                "     .SetRadius \"0.0\"",
+                "     .CircuitFileName \"\"",
+                "     .CircuitId \"1\"",
+                "     .UseCopyOnly \"True\"",
+                "     .UseRelativePath \"False\"",
+                "     .SetP1 \"True\", \"19.810584451806\", \"19.582311846723\", \"57.013786352755\" ",
+                "     .SetP2 \"True\", \"13.79492138155\", \"26.700359951696\", \"59.013786352755\" ",
+                "     .SetInvert \"False\" ",
+                "     .Wire \"\" ",
+                "     .Position \"end1\" ",
+                "     .Create",
+                "End With"
+            ]
+        },
+        {
+            "caption": "pick mid point",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "Pick.PickMidpointFromId \"default:切除-拉伸8_1_\", \"2\""
+            ]
+        },
+        {
+            "caption": "pick end point",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "Pick.PickEndpointFromId \"default:切除-拉伸8_14_\", \"6\""
+            ]
+        },
+        {
+            "caption": "define lumped element: Folder1:element10",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "With LumpedElement",
+                "     .Reset ",
+                "     .SetName \"element10\" ",
+                "     .Folder \"Folder1\" ",
+                "     .SetType \"RLCSerial\"",
+                "     .SetR \"0\"",
+                "     .SetL \"0\"",
+                "     .SetC \"C10\"",
+                "     .SetGs \"0\"",
+                "     .SetI0 \"1e-14\"",
+                "     .SetT \"300\"",
+                "     .SetMonitor \"True\"",
+                "     .SetRadius \"0.0\"",
+                "     .CircuitFileName \"\"",
+                "     .CircuitId \"1\"",
+                "     .UseCopyOnly \"True\"",
+                "     .UseRelativePath \"False\"",
+                "     .SetP1 \"True\", \"9.9511110455998\", \"29.234968404429\", \"57.013786352755\" ",
+                "     .SetP2 \"True\", \"13.590985169005\", \"26.864184943659\", \"59.014027613928\" ",
+                "     .SetInvert \"False\" ",
+                "     .Wire \"\" ",
+                "     .Position \"end1\" ",
+                "     .Create",
+                "End With"
+            ]
+        },
+        {
+            "caption": "pick mid point",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "Pick.PickMidpointFromId \"default:切除-拉伸8_3_\", \"6\""
+            ]
+        },
+        {
+            "caption": "pick end point",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "Pick.PickEndpointFromId \"default:切除-拉伸8_14_\", \"21\""
+            ]
+        },
+        {
+            "caption": "define lumped element: Folder1:element11",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "With LumpedElement",
+                "     .Reset ",
+                "     .SetName \"element11\" ",
+                "     .Folder \"Folder1\" ",
+                "     .SetType \"RLCSerial\"",
+                "     .SetR \"0\"",
+                "     .SetL \"0\"",
+                "     .SetC \"C11\"",
+                "     .SetGs \"0\"",
+                "     .SetI0 \"1e-14\"",
+                "     .SetT \"300\"",
+                "     .SetMonitor \"True\"",
+                "     .SetRadius \"0.0\"",
+                "     .CircuitFileName \"\"",
+                "     .CircuitId \"1\"",
+                "     .UseCopyOnly \"True\"",
+                "     .UseRelativePath \"False\"",
+                "     .SetP1 \"True\", \"-5.2556479187554\", \"29.953911495129\", \"57.013786352755\" ",
+                "     .SetP2 \"True\", \"-0.16006459180084\", \"30.997596908156\", \"59.014269878703\" ",
+                "     .SetInvert \"False\" ",
+                "     .Wire \"\" ",
+                "     .Position \"end1\" ",
+                "     .Create",
+                "End With"
+            ]
+        },
+        {
+            "caption": "pick mid point",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "Pick.PickMidpointFromId \"default:切除-拉伸8_10_\", \"6\""
+            ]
+        },
+        {
+            "caption": "pick end point",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "Pick.PickEndpointFromId \"default:切除-拉伸8_14_\", \"10\""
+            ]
+        },
+        {
+            "caption": "define lumped element: Folder1:element12",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "With LumpedElement",
+                "     .Reset ",
+                "     .SetName \"element12\" ",
+                "     .Folder \"Folder1\" ",
+                "     .SetType \"RLCSerial\"",
+                "     .SetR \"0\"",
+                "     .SetL \"0\"",
+                "     .SetC \"C12\"",
+                "     .SetGs \"0\"",
+                "     .SetI0 \"1e-14\"",
+                "     .SetT \"300\"",
+                "     .SetMonitor \"True\"",
+                "     .SetRadius \"0.0\"",
+                "     .CircuitFileName \"\"",
+                "     .CircuitId \"1\"",
+                "     .UseCopyOnly \"True\"",
+                "     .UseRelativePath \"False\"",
+                "     .SetP1 \"True\", \"-16.814040443146\", \"22.98918687072\", \"57.013786352755\" ",
+                "     .SetP2 \"True\", \"-0.30967316565017\", \"30.983635963898\", \"59.013786352755\" ",
+                "     .SetInvert \"False\" ",
+                "     .Wire \"\" ",
+                "     .Position \"end1\" ",
+                "     .Create",
+                "End With"
+            ]
+        },
+        {
+            "caption": "pick mid point",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "Pick.PickMidpointFromId \"default:切除-拉伸8_10_\", \"8\""
+            ]
+        },
+        {
+            "caption": "pick mid point",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "Pick.PickMidpointFromId \"default:切除-拉伸8_8_\", \"1\""
+            ]
+        },
+        {
+            "caption": "define lumped element: Folder1:element13",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "With LumpedElement",
+                "     .Reset ",
+                "     .SetName \"element13\" ",
+                "     .Folder \"Folder1\" ",
+                "     .SetType \"RLCSerial\"",
+                "     .SetR \"0\"",
+                "     .SetL \"0\"",
+                "     .SetC \"C13\"",
+                "     .SetGs \"0\"",
+                "     .SetI0 \"1e-14\"",
+                "     .SetT \"300\"",
+                "     .SetMonitor \"True\"",
+                "     .SetRadius \"0.0\"",
+                "     .CircuitFileName \"\"",
+                "     .CircuitId \"1\"",
+                "     .UseCopyOnly \"True\"",
+                "     .UseRelativePath \"False\"",
+                "     .SetP1 \"True\", \"-30.872752794986\", \"38.606219665733\", \"-63.00037118036\" ",
+                "     .SetP2 \"True\", \"-30.229619437316\", \"37.664274339267\", \"-65.00037118036\" ",
+                "     .SetInvert \"False\" ",
+                "     .Wire \"\" ",
+                "     .Position \"end1\" ",
+                "     .Create",
+                "End With"
+            ]
+        },
+        {
+            "caption": "pick mid point",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "Pick.PickMidpointFromId \"default:切除-拉伸8_12_\", \"8\""
+            ]
+        },
+        {
+            "caption": "pick mid point",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "Pick.PickMidpointFromId \"default:切除-拉伸8_8_\", \"12\""
+            ]
+        },
+        {
+            "caption": "define lumped element: Folder1:element14",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "With LumpedElement",
+                "     .Reset ",
+                "     .SetName \"element14\" ",
+                "     .Folder \"Folder1\" ",
+                "     .SetType \"RLCSerial\"",
+                "     .SetR \"0\"",
+                "     .SetL \"0\"",
+                "     .SetC \"C14\"",
+                "     .SetGs \"0\"",
+                "     .SetI0 \"1e-14\"",
+                "     .SetT \"300\"",
+                "     .SetMonitor \"True\"",
+                "     .SetRadius \"0.0\"",
+                "     .CircuitFileName \"\"",
+                "     .CircuitId \"1\"",
+                "     .UseCopyOnly \"True\"",
+                "     .UseRelativePath \"False\"",
+                "     .SetP1 \"True\", \"-21.441616700532\", \"7.6920250277345\", \"-63.00037118036\" ",
+                "     .SetP2 \"True\", \"-20.064426790006\", \"7.3513225516568\", \"-65.00037118036\" ",
+                "     .SetInvert \"False\" ",
+                "     .Wire \"\" ",
+                "     .Position \"end1\" ",
+                "     .Create",
+                "End With"
+            ]
+        },
+        {
+            "caption": "pick mid point",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "Pick.PickMidpointFromId \"default:切除-拉伸8_8_\", \"18\""
+            ]
+        },
+        {
+            "caption": "pick mid point",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "Pick.PickMidpointFromId \"default:切除-拉伸8_13_\", \"8\""
+            ]
+        },
+        {
+            "caption": "define lumped element: Folder1:element15",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "With LumpedElement",
+                "     .Reset ",
+                "     .SetName \"element15\" ",
+                "     .Folder \"Folder1\" ",
+                "     .SetType \"RLCSerial\"",
+                "     .SetR \"0\"",
+                "     .SetL \"0\"",
+                "     .SetC \"C15\"",
+                "     .SetGs \"0\"",
+                "     .SetI0 \"1e-14\"",
+                "     .SetT \"300\"",
+                "     .SetMonitor \"True\"",
+                "     .SetRadius \"0.0\"",
+                "     .CircuitFileName \"\"",
+                "     .CircuitId \"1\"",
+                "     .UseCopyOnly \"True\"",
+                "     .UseRelativePath \"False\"",
+                "     .SetP1 \"True\", \"-16.485789280829\", \"-7.9975407116124\", \"-65.00037118036\" ",
+                "     .SetP2 \"True\", \"-17.059460326164\", \"-8.0211020234034\", \"-63.00037118036\" ",
+                "     .SetInvert \"False\" ",
+                "     .Wire \"\" ",
+                "     .Position \"end1\" ",
+                "     .Create",
+                "End With"
+            ]
+        },
+        {
+            "caption": "pick mid point",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "Pick.PickMidpointFromId \"default:切除-拉伸8_11_\", \"8\""
+            ]
+        },
+        {
+            "caption": "pick end point",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "Pick.PickEndpointFromId \"default:切除-拉伸8_8_\", \"23\""
+            ]
+        },
+        {
+            "caption": "define lumped element: Folder1:element16",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "With LumpedElement",
+                "     .Reset ",
+                "     .SetName \"element16\" ",
+                "     .Folder \"Folder1\" ",
+                "     .SetType \"RLCSerial\"",
+                "     .SetR \"0\"",
+                "     .SetL \"0\"",
+                "     .SetC \"C16\"",
+                "     .SetGs \"0\"",
+                "     .SetI0 \"1e-14\"",
+                "     .SetT \"300\"",
+                "     .SetMonitor \"True\"",
+                "     .SetRadius \"0.0\"",
+                "     .CircuitFileName \"\"",
+                "     .CircuitId \"1\"",
+                "     .UseCopyOnly \"True\"",
+                "     .UseRelativePath \"False\"",
+                "     .SetP1 \"True\", \"-19.656071748303\", \"-24.460606865093\", \"-63.00037118036\" ",
+                "     .SetP2 \"True\", \"-18.609663831458\", \"-19.004907302669\", \"-65.003154550771\" ",
+                "     .SetInvert \"False\" ",
+                "     .Wire \"\" ",
+                "     .Position \"end1\" ",
+                "     .Create",
+                "End With"
+            ]
+        },
+        {
+            "caption": "pick mid point",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "Pick.PickMidpointFromId \"default:切除-拉伸8_9_\", \"12\""
+            ]
+        },
+        {
+            "caption": "pick end point",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "Pick.PickEndpointFromId \"default:切除-拉伸8_8_\", \"25\""
+            ]
+        },
+        {
+            "caption": "define lumped element: Folder1:element17",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "With LumpedElement",
+                "     .Reset ",
+                "     .SetName \"element17\" ",
+                "     .Folder \"Folder1\" ",
+                "     .SetType \"RLCSerial\"",
+                "     .SetR \"0\"",
+                "     .SetL \"0\"",
+                "     .SetC \"C17\"",
+                "     .SetGs \"0\"",
+                "     .SetI0 \"1e-14\"",
+                "     .SetT \"300\"",
+                "     .SetMonitor \"True\"",
+                "     .SetRadius \"0.0\"",
+                "     .CircuitFileName \"\"",
+                "     .CircuitId \"1\"",
+                "     .UseCopyOnly \"True\"",
+                "     .UseRelativePath \"False\"",
+                "     .SetP1 \"True\", \"-6.3554235429318\", \"-42.513212605556\", \"-63.00037118036\" ",
+                "     .SetP2 \"True\", \"2.3892442018311\", \"-42.085872128909\", \"-65.00037118036\" ",
+                "     .SetInvert \"False\" ",
+                "     .Wire \"\" ",
+                "     .Position \"end1\" ",
+                "     .Create",
+                "End With"
+            ]
+        },
+        {
+            "caption": "pick mid point",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "Pick.PickMidpointFromId \"default:切除-拉伸8_7_\", \"7\""
+            ]
+        },
+        {
+            "caption": "pick end point",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "Pick.PickEndpointFromId \"default:切除-拉伸8_8_\", \"53\""
+            ]
+        },
+        {
+            "caption": "define lumped element: Folder1:element18",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "With LumpedElement",
+                "     .Reset ",
+                "     .SetName \"element18\" ",
+                "     .Folder \"Folder1\" ",
+                "     .SetType \"RLCSerial\"",
+                "     .SetR \"0\"",
+                "     .SetL \"0\"",
+                "     .SetC \"C18\"",
+                "     .SetGs \"0\"",
+                "     .SetI0 \"1e-14\"",
+                "     .SetT \"300\"",
+                "     .SetMonitor \"True\"",
+                "     .SetRadius \"0.0\"",
+                "     .CircuitFileName \"\"",
+                "     .CircuitId \"1\"",
+                "     .UseCopyOnly \"True\"",
+                "     .UseRelativePath \"False\"",
+                "     .SetP1 \"True\", \"12.283227143561\", \"-32.71719989006\", \"-63.00037118036\" ",
+                "     .SetP2 \"True\", \"14.519787337757\", \"-28.083572074646\", \"-65.097094357105\" ",
+                "     .SetInvert \"False\" ",
+                "     .Wire \"\" ",
+                "     .Position \"end1\" ",
+                "     .Create",
+                "End With"
+            ]
+        },
+        {
+            "caption": "pick mid point",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "Pick.PickMidpointFromId \"default:切除-拉伸8_6_\", \"7\""
+            ]
+        },
+        {
+            "caption": "pick end point",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "Pick.PickEndpointFromId \"default:切除-拉伸8_8_\", \"56\""
+            ]
+        },
+        {
+            "caption": "define lumped element: Folder1:element19",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "With LumpedElement",
+                "     .Reset ",
+                "     .SetName \"element19\" ",
+                "     .Folder \"Folder1\" ",
+                "     .SetType \"RLCSerial\"",
+                "     .SetR \"0\"",
+                "     .SetL \"0\"",
+                "     .SetC \"C19\"",
+                "     .SetGs \"0\"",
+                "     .SetI0 \"1e-14\"",
+                "     .SetT \"300\"",
+                "     .SetMonitor \"True\"",
+                "     .SetRadius \"0.0\"",
+                "     .CircuitFileName \"\"",
+                "     .CircuitId \"1\"",
+                "     .UseCopyOnly \"True\"",
+                "     .UseRelativePath \"False\"",
+                "     .SetP1 \"True\", \"17.830063441985\", \"-19.113660766818\", \"-63.00037118036\" ",
+                "     .SetP2 \"True\", \"16.419806048427\", \"-23.344143213525\", \"-65.073352839673\" ",
+                "     .SetInvert \"False\" ",
+                "     .Wire \"\" ",
+                "     .Position \"end1\" ",
+                "     .Create",
+                "End With"
+            ]
+        },
+        {
+            "caption": "pick mid point",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "Pick.PickMidpointFromId \"default:切除-拉伸8_5_\", \"7\""
+            ]
+        },
+        {
+            "caption": "pick end point",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "Pick.PickEndpointFromId \"default:切除-拉伸8_8_\", \"36\""
+            ]
+        },
+        {
+            "caption": "define lumped element: Folder1:element20",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "With LumpedElement",
+                "     .Reset ",
+                "     .SetName \"element20\" ",
+                "     .Folder \"Folder1\" ",
+                "     .SetType \"RLCSerial\"",
+                "     .SetR \"0\"",
+                "     .SetL \"0\"",
+                "     .SetC \"C20\"",
+                "     .SetGs \"0\"",
+                "     .SetI0 \"1e-14\"",
+                "     .SetT \"300\"",
+                "     .SetMonitor \"True\"",
+                "     .SetRadius \"0.0\"",
+                "     .CircuitFileName \"\"",
+                "     .CircuitId \"1\"",
+                "     .UseCopyOnly \"True\"",
+                "     .UseRelativePath \"False\"",
+                "     .SetP1 \"True\", \"21.134283502016\", \"-7.5579958346383\", \"-63.00037118036\" ",
+                "     .SetP2 \"True\", \"19.830884258284\", \"-11.700728869509\", \"-65.003688223504\" ",
+                "     .SetInvert \"False\" ",
+                "     .Wire \"\" ",
+                "     .Position \"end1\" ",
+                "     .Create",
+                "End With"
+            ]
+        },
+        {
+            "caption": "pick mid point",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "Pick.PickMidpointFromId \"default:切除-拉伸8_4_\", \"11\""
+            ]
+        },
+        {
+            "caption": "pick end point",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "Pick.PickEndpointFromId \"default:切除-拉伸8_8_\", \"36\""
+            ]
+        },
+        {
+            "caption": "define lumped element: Folder1:element21",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "With LumpedElement",
+                "     .Reset ",
+                "     .SetName \"element21\" ",
+                "     .Folder \"Folder1\" ",
+                "     .SetType \"RLCSerial\"",
+                "     .SetR \"0\"",
+                "     .SetL \"0\"",
+                "     .SetC \"C21\"",
+                "     .SetGs \"0\"",
+                "     .SetI0 \"1e-14\"",
+                "     .SetT \"300\"",
+                "     .SetMonitor \"True\"",
+                "     .SetRadius \"0.0\"",
+                "     .CircuitFileName \"\"",
+                "     .CircuitId \"1\"",
+                "     .UseCopyOnly \"True\"",
+                "     .UseRelativePath \"False\"",
+                "     .SetP1 \"True\", \"23.083794248436\", \"3.8599825501429\", \"-63.00037118036\" ",
+                "     .SetP2 \"True\", \"19.830884258284\", \"-11.700728869509\", \"-65.003688223504\" ",
+                "     .SetInvert \"False\" ",
+                "     .Wire \"\" ",
+                "     .Position \"end1\" ",
+                "     .Create",
+                "End With"
+            ]
+        },
+        {
+            "caption": "pick mid point",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "Pick.PickMidpointFromId \"default:切除-拉伸8_2_\", \"12\""
+            ]
+        },
+        {
+            "caption": "pick mid point",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "Pick.PickMidpointFromId \"default:切除-拉伸8_8_\", \"36\""
+            ]
+        },
+        {
+            "caption": "define lumped element: Folder1:element22",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "With LumpedElement",
+                "     .Reset ",
+                "     .SetName \"element22\" ",
+                "     .Folder \"Folder1\" ",
+                "     .SetType \"RLCSerial\"",
+                "     .SetR \"0\"",
+                "     .SetL \"0\"",
+                "     .SetC \"C22\"",
+                "     .SetGs \"0\"",
+                "     .SetI0 \"1e-14\"",
+                "     .SetT \"300\"",
+                "     .SetMonitor \"True\"",
+                "     .SetRadius \"0.0\"",
+                "     .CircuitFileName \"\"",
+                "     .CircuitId \"1\"",
+                "     .UseCopyOnly \"True\"",
+                "     .UseRelativePath \"False\"",
+                "     .SetP1 \"True\", \"20.85923751831\", \"20.005320357429\", \"-63.00037118036\" ",
+                "     .SetP2 \"True\", \"15.43089891928\", \"34.397085726138\", \"-65.00037118036\" ",
+                "     .SetInvert \"False\" ",
+                "     .Wire \"\" ",
+                "     .Position \"end1\" ",
+                "     .Create",
+                "End With"
+            ]
+        },
+        {
+            "caption": "pick mid point",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "Pick.PickMidpointFromId \"default:切除-拉伸8_1_\", \"12\""
+            ]
+        },
+        {
+            "caption": "pick end point",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "Pick.PickPointFromIdOn \"lumpeditem$Folder1:element22\", \"EndPoint\", \"2\""
+            ]
+        },
+        {
+            "caption": "define lumped element: Folder1:element23",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "With LumpedElement",
+                "     .Reset ",
+                "     .SetName \"element23\" ",
+                "     .Folder \"Folder1\" ",
+                "     .SetType \"RLCSerial\"",
+                "     .SetR \"0\"",
+                "     .SetL \"0\"",
+                "     .SetC \"C23\"",
+                "     .SetGs \"0\"",
+                "     .SetI0 \"1e-14\"",
+                "     .SetT \"300\"",
+                "     .SetMonitor \"True\"",
+                "     .SetRadius \"0.0\"",
+                "     .CircuitFileName \"\"",
+                "     .CircuitId \"1\"",
+                "     .UseCopyOnly \"True\"",
+                "     .UseRelativePath \"False\"",
+                "     .SetP1 \"True\", \"13.804659722913\", \"36.750729012276\", \"-63.00037118036\" ",
+                "     .SetP2 \"True\", \"15.43089891928\", \"34.397085726138\", \"-65.00037118036\" ",
+                "     .SetInvert \"False\" ",
+                "     .Wire \"\" ",
+                "     .Position \"end1\" ",
+                "     .Create",
+                "End With"
+            ]
+        },
+        {
+            "caption": "pick mid point",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "Pick.PickMidpointFromId \"default:切除-拉伸8_3_\", \"12\""
+            ]
+        },
+        {
+            "caption": "pick end point",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "Pick.PickEndpointFromId \"default:切除-拉伸8_8_\", \"37\""
+            ]
+        },
+        {
+            "caption": "define lumped element: Folder1:element24",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "With LumpedElement",
+                "     .Reset ",
+                "     .SetName \"element24\" ",
+                "     .Folder \"Folder1\" ",
+                "     .SetType \"RLCSerial\"",
+                "     .SetR \"0\"",
+                "     .SetL \"0\"",
+                "     .SetC \"C24\"",
+                "     .SetGs \"0\"",
+                "     .SetI0 \"1e-14\"",
+                "     .SetT \"300\"",
+                "     .SetMonitor \"True\"",
+                "     .SetRadius \"0.0\"",
+                "     .CircuitFileName \"\"",
+                "     .CircuitId \"1\"",
+                "     .UseCopyOnly \"True\"",
+                "     .UseRelativePath \"False\"",
+                "     .SetP1 \"True\", \"-3.9604640652797\", \"62.199245505655\", \"-63.00037118036\" ",
+                "     .SetP2 \"True\", \"-16.274410457852\", \"65.013475547694\", \"-65.00037118036\" ",
+                "     .SetInvert \"False\" ",
+                "     .Wire \"\" ",
+                "     .Position \"end1\" ",
+                "     .Create",
+                "End With"
+            ]
+        },
+        {
+            "caption": "pick mid point",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "Pick.PickMidpointFromId \"default:切除-拉伸9\", \"5\""
+            ]
+        },
+        {
+            "caption": "pick mid point",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "Pick.PickMidpointFromId \"default:切除-拉伸9\", \"1\""
+            ]
+        },
+        {
+            "caption": "define discrete port: 1",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "With DiscretePort ",
+                "     .Reset ",
+                "     .PortNumber \"1\" ",
+                "     .Type \"SParameter\"",
+                "     .Label \"\"",
+                "     .Folder \"\"",
+                "     .Impedance \"50.0\"",
+                "     .Voltage \"1.0\"",
+                "     .Current \"1.0\"",
+                "     .Monitor \"True\"",
+                "     .Radius \"0.0\"",
+                "     .SetP1 \"True\", \"80.035\", \"-47.788711266446\", \"-3.6650349326095\"",
+                "     .SetP2 \"True\", \"80.035\", \"-47.788711266446\", \"-1.6650349326095\"",
+                "     .InvertDirection \"False\"",
+                "     .LocalCoordinates \"False\"",
+                "     .Wire \"\"",
+                "     .Position \"end1\"",
+                "     .Create ",
+                "End With"
+            ]
+        },
+        {
+            "caption": "define monitor: h-field (f=200)",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "With Monitor ",
+                "     .Reset ",
+                "     .Name \"h-field (f=200)\" ",
+                "     .Dimension \"Volume\" ",
+                "     .Domain \"Frequency\" ",
+                "     .FieldType \"Hfield\" ",
+                "     .MonitorValue \"200\" ",
+                "     .UseSubvolume \"False\" ",
+                "     .Coordinates \"Structure\" ",
+                "     .SetSubvolume \"-33.496966368276\", \"80.035\", \"-52.789721677777\", \"67.49812560169\", \"-73.640297757046\", \"67.059402645815\" ",
+                "     .SetSubvolumeOffset \"0.0\", \"0.0\", \"0.0\", \"0.0\", \"0.0\", \"0.0\" ",
+                "     .SetSubvolumeInflateWithOffset \"False\" ",
+                "     .Create ",
+                "End With"
+            ]
+        },
+        {
+            "caption": "define probe: 0",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "With Probe",
+                "     .Reset ",
+                "     .ID \"0\" ",
+                "     .AutoLabel \"True\" ",
+                "     .Field \"Hfield\" ",
+                "     .Orientation \"All\" ",
+                "     .Xpos \"0.0\" ",
+                "     .Ypos \"0.0\" ",
+                "     .Zpos \"0.0\" ",
+                "     .Create",
+                "End With"
+            ]
+        },
+        {
+            "caption": "change solver type",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "ChangeSolverType \"HF Frequency Domain\""
+            ]
+        },
+        {
+            "caption": "define frequency range",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "Solver.FrequencyRange \"10\", \"500\""
+            ]
+        },
+        {
+            "caption": "set mesh properties (Tetrahedral)",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "With Mesh ",
+                "     .MeshType \"Tetrahedral\" ",
+                "     .SetCreator \"High Frequency\"",
+                "End With ",
+                "With MeshSettings ",
+                "     .SetMeshType \"Tet\" ",
+                "     .Set \"Version\", 1%",
+                "     'MAX CELL - WAVELENGTH REFINEMENT ",
+                "     .Set \"StepsPerWaveNear\", \"100\" ",
+                "     .Set \"StepsPerWaveFar\", \"4\" ",
+                "     .Set \"PhaseErrorNear\", \"0.02\" ",
+                "     .Set \"PhaseErrorFar\", \"0.02\" ",
+                "     .Set \"CellsPerWavelengthPolicy\", \"cellsperwavelength\" ",
+                "     'MAX CELL - GEOMETRY REFINEMENT ",
+                "     .Set \"StepsPerBoxNear\", \"100\" ",
+                "     .Set \"StepsPerBoxFar\", \"4\" ",
+                "     .Set \"ModelBoxDescrNear\", \"maxedge\" ",
+                "     .Set \"ModelBoxDescrFar\", \"maxedge\" ",
+                "     'MIN CELL ",
+                "     .Set \"UseRatioLimit\", \"1\" ",
+                "     .Set \"RatioLimit\", \"100\" ",
+                "     .Set \"MinStep\", \"0\" ",
+                "     'MESHING METHOD ",
+                "     .SetMeshType \"Unstr\" ",
+                "     .Set \"Method\", \"0\" ",
+                "End With ",
+                "With MeshSettings ",
+                "     .SetMeshType \"Tet\" ",
+                "     .Set \"CurvatureOrder\", \"1\" ",
+                "     .Set \"CurvatureOrderPolicy\", \"automatic\" ",
+                "     .Set \"CurvRefinementControl\", \"NormalTolerance\" ",
+                "     .Set \"NormalTolerance\", \"22.5\" ",
+                "     .Set \"SrfMeshGradation\", \"1.5\" ",
+                "     .Set \"SrfMeshOptimization\", \"1\" ",
+                "End With ",
+                "With MeshSettings ",
+                "     .SetMeshType \"Unstr\" ",
+                "     .Set \"UseMaterials\",  \"1\" ",
+                "     .Set \"MoveMesh\", \"0\" ",
+                "End With ",
+                "With MeshSettings ",
+                "     .SetMeshType \"All\" ",
+                "     .Set \"AutomaticEdgeRefinement\",  \"0\" ",
+                "End With ",
+                "With MeshSettings ",
+                "     .SetMeshType \"Tet\" ",
+                "     .Set \"UseAnisoCurveRefinement\", \"1\" ",
+                "     .Set \"UseSameSrfAndVolMeshGradation\", \"1\" ",
+                "     .Set \"VolMeshGradation\", \"1.5\" ",
+                "     .Set \"VolMeshOptimization\", \"1\" ",
+                "End With ",
+                "With MeshSettings ",
+                "     .SetMeshType \"Unstr\" ",
+                "     .Set \"SmallFeatureSize\", \"0\" ",
+                "     .Set \"CoincidenceTolerance\", \"1e-06\" ",
+                "     .Set \"SelfIntersectionCheck\", \"1\" ",
+                "     .Set \"OptimizeForPlanarStructures\", \"0\" ",
+                "End With ",
+                "With Mesh ",
+                "     .SetParallelMesherMode \"Tet\", \"maximum\" ",
+                "     .SetMaxParallelMesherThreads \"Tet\", \"1\" ",
+                "End With"
+            ]
+        },
+        {
+            "caption": "define frequency domain solver parameters",
+            "version": "2024.4|33.0.1|20240430",
+            "hidden": false,
+            "type": "vba",
+            "code": [
+                "Mesh.SetCreator \"High Frequency\" ",
+                "",
+                "With FDSolver",
+                "     .Reset ",
+                "     .SetMethod \"Tetrahedral\", \"General purpose\" ",
+                "     .OrderTet \"Second\" ",
+                "     .OrderSrf \"First\" ",
+                "     .Stimulation \"All\", \"1\" ",
+                "     .ResetExcitationList ",
+                "     .AutoNormImpedance \"False\" ",
+                "     .NormingImpedance \"50\" ",
+                "     .ModesOnly \"False\" ",
+                "     .ConsiderPortLossesTet \"True\" ",
+                "     .SetShieldAllPorts \"False\" ",
+                "     .AccuracyHex \"1e-6\" ",
+                "     .AccuracyTet \"1e-4\" ",
+                "     .AccuracySrf \"1e-3\" ",
+                "     .LimitIterations \"False\" ",
+                "     .MaxIterations \"0\" ",
+                "     .SetCalcBlockExcitationsInParallel \"True\", \"True\", \"\" ",
+                "     .StoreAllResults \"False\" ",
+                "     .StoreResultsInCache \"False\" ",
+                "     .UseHelmholtzEquation \"True\" ",
+                "     .LowFrequencyStabilization \"True\" ",
+                "     .Type \"Auto\" ",
+                "     .MeshAdaptionHex \"False\" ",
+                "     .MeshAdaptionTet \"True\" ",
+                "     .AcceleratedRestart \"True\" ",
+                "     .FreqDistAdaptMode \"Distributed\" ",
+                "     .NewIterativeSolver \"True\" ",
+                "     .TDCompatibleMaterials \"False\" ",
+                "     .ExtrudeOpenBC \"True\" ",
+                "     .SetOpenBCTypeHex \"Default\" ",
+                "     .SetOpenBCTypeTet \"Default\" ",
+                "     .AddMonitorSamples \"True\" ",
+                "     .CalcPowerLoss \"True\" ",
+                "     .CalcPowerLossPerComponent \"False\" ",
+                "     .SetKeepSolutionCoefficients \"MonitorsAndMeshAdaptation\" ",
+                "     .UseDoublePrecision \"False\" ",
+                "     .UseDoublePrecision_ML \"True\" ",
+                "     .MixedOrderSrf \"False\" ",
+                "     .MixedOrderTet \"False\" ",
+                "     .PreconditionerAccuracyIntEq \"0.15\" ",
+                "     .MLFMMAccuracy \"Default\" ",
+                "     .MinMLFMMBoxSize \"0.3\" ",
+                "     .UseCFIEForCPECIntEq \"True\" ",
+                "     .UseEnhancedCFIE2 \"True\" ",
+                "     .UseFastRCSSweepIntEq \"false\" ",
+                "     .UseSensitivityAnalysis \"False\" ",
+                "     .UseEnhancedNFSImprint \"True\" ",
+                "     .UseFastDirectFFCalc \"False\" ",
+                "     .RemoveAllStopCriteria \"Hex\"",
+                "     .AddStopCriterion \"All S-Parameters\", \"0.01\", \"2\", \"Hex\", \"True\"",
+                "     .AddStopCriterion \"Reflection S-Parameters\", \"0.01\", \"2\", \"Hex\", \"False\"",
+                "     .AddStopCriterion \"Transmission S-Parameters\", \"0.01\", \"2\", \"Hex\", \"False\"",
+                "     .RemoveAllStopCriteria \"Tet\"",
+                "     .AddStopCriterion \"All S-Parameters\", \"0.01\", \"2\", \"Tet\", \"True\"",
+                "     .AddStopCriterion \"Reflection S-Parameters\", \"0.01\", \"2\", \"Tet\", \"False\"",
+                "     .AddStopCriterion \"Transmission S-Parameters\", \"0.01\", \"2\", \"Tet\", \"False\"",
+                "     .AddStopCriterion \"All Probes\", \"0.05\", \"2\", \"Tet\", \"True\"",
+                "     .RemoveAllStopCriteria \"Srf\"",
+                "     .AddStopCriterion \"All S-Parameters\", \"0.01\", \"2\", \"Srf\", \"True\"",
+                "     .AddStopCriterion \"Reflection S-Parameters\", \"0.01\", \"2\", \"Srf\", \"False\"",
+                "     .AddStopCriterion \"Transmission S-Parameters\", \"0.01\", \"2\", \"Srf\", \"False\"",
+                "     .SweepMinimumSamples \"3\" ",
+                "     .SetNumberOfResultDataSamples \"1001\" ",
+                "     .SetResultDataSamplingMode \"Automatic\" ",
+                "     .SweepWeightEvanescent \"1.0\" ",
+                "     .AccuracyROM \"1e-4\" ",
+                "     .AddSampleInterval \"\", \"\", \"1\", \"Automatic\", \"True\" ",
+                "     .AddSampleInterval \"\", \"\", \"\", \"Automatic\", \"False\" ",
+                "     .MPIParallelization \"False\"",
+                "     .UseDistributedComputing \"False\"",
+                "     .NetworkComputingStrategy \"RunRemote\"",
+                "     .NetworkComputingJobCount \"3\"",
+                "     .UseParallelization \"True\"",
+                "     .MaxCPUs \"1024\"",
+                "     .MaximumNumberOfCPUDevices \"2\"",
+                "End With",
+                "",
+                "With IESolver",
+                "     .Reset ",
+                "     .UseFastFrequencySweep \"True\" ",
+                "     .UseIEGroundPlane \"False\" ",
+                "     .SetRealGroundMaterialName \"\" ",
+                "     .CalcFarFieldInRealGround \"False\" ",
+                "     .RealGroundModelType \"Auto\" ",
+                "     .PreconditionerType \"Auto\" ",
+                "     .ExtendThinWireModelByWireNubs \"False\" ",
+                "     .ExtraPreconditioning \"False\" ",
+                "End With",
+                "",
+                "With IESolver",
+                "     .SetFMMFFCalcStopLevel \"0\" ",
+                "     .SetFMMFFCalcNumInterpPoints \"6\" ",
+                "     .UseFMMFarfieldCalc \"True\" ",
+                "     .SetCFIEAlpha \"0.500000\" ",
+                "     .LowFrequencyStabilization \"False\" ",
+                "     .LowFrequencyStabilizationML \"True\" ",
+                "     .Multilayer \"False\" ",
+                "     .SetiMoMACC_I \"0.0001\" ",
+                "     .SetiMoMACC_M \"0.0001\" ",
+                "     .DeembedExternalPorts \"True\" ",
+                "     .SetOpenBC_XY \"True\" ",
+                "     .OldRCSSweepDefintion \"False\" ",
+                "     .SetRCSOptimizationProperties \"True\", \"100\", \"0.00001\" ",
+                "     .SetAccuracySetting \"Custom\" ",
+                "     .CalculateSParaforFieldsources \"True\" ",
+                "     .ModeTrackingCMA \"True\" ",
+                "     .NumberOfModesCMA \"3\" ",
+                "     .StartFrequencyCMA \"-1.0\" ",
+                "     .SetAccuracySettingCMA \"Default\" ",
+                "     .FrequencySamplesCMA \"0\" ",
+                "     .SetMemSettingCMA \"Auto\" ",
+                "     .CalculateModalWeightingCoefficientsCMA \"True\" ",
+                "     .DetectThinDielectrics \"True\" ",
+                "End With"
+            ]
+        }
+    ]
+}
